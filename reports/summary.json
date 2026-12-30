@@ -1,0 +1,32 @@
+{
+  "mode": "full",
+  "backend": "cpp17",
+  "cpp_available": true,
+  "elapsed_seconds": 621.9,
+  "n_seeds": 16,
+  "n_imp": 40000,
+  "exp1": {
+    "spa_best": "FPA Shaded Dual-OMD",
+    "spa_best_pct_lp": 99.55642704087464,
+    "fpa_best": "FPA Shaded Dual-OMD",
+    "fpa_best_pct_lp": 77.58380373470564
+  },
+  "exp2": {
+    "surge_mult": 2.8
+  },
+  "exp3": {
+    "n_agents": 6
+  },
+  "exp4": {
+    "train_sizes": [
+      1000,
+      3000,
+      10000
+    ]
+  },
+  "exp5": {
+    "max_speedup": 158.1824567122784,
+    "peak_m_imp_per_s": 28.106730643846078,
+    "backend": "cpp17"
+  }
+}

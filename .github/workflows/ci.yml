@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy scipy pandas matplotlib pytest
+      - name: Build C++17 native computational core
+        run: python -m rtb.build_cpp
+      - name: Assert C++17 backend is active
+        run: python -c "import rtb; assert rtb.CPP_AVAILABLE, 'C++17 core missing'; print('backend =', rtb.active_backend())"
+      - name: Run full pytest suite
+        run: python -m pytest -v
+      - name: Smoke-run experiment pipeline on C++17 core
+        run: |
+          python -m experiments.run_all --quick
+          python -m experiments.render_artifacts --reports reports/quick
+      - name: Re-render committed artifacts and verify dashboard budget
+        run: |
+          python -m experiments.render_artifacts
+          python -c "import os; s=os.path.getsize('dashboard/index.html'); assert s < 300_000, s; print(f'dashboard {s/1024:.1f} KB')"

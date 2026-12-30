@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtb-autobidding-pacing-engine"
+version = "1.0.0"
+description = "High-frequency RTB ad exchange auto-bidding & primal-dual pacing engine in native C++17 with HiGHS fluid LP oracle, FPA bid shading, multi-agent pacing equilibrium, and PyTorch CTR winner's-curse debiasing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nguyen Viet Truong Toan", email = "nvttlearncode@users.noreply.github.com"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+learn = ["torch>=2.1"]
+test = ["pytest>=7.4"]
+report = ["python-docx>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
